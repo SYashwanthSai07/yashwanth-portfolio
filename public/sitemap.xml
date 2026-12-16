@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Placeholder sitemap: prepend your confirmed production domain (e.g. https://your-domain.vercel.app) before submitting to search engines -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>/</loc>
+  </url>
+  <url>
+    <loc>/projects/civicai</loc>
+  </url>
+  <url>
+    <loc>/projects/finsight-ai</loc>
+  </url>
+  <url>
+    <loc>/projects/resq-ai</loc>
+  </url>
+  <url>
+    <loc>/projects/smart-elderly-response</loc>
+  </url>
+  <url>
+    <loc>/projects/unipath</loc>
+  </url>
+  <url>
+    <loc>/projects/justicemind</loc>
+  </url>
+</urlset>

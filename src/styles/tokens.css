@@ -1,0 +1,42 @@
+:root {
+  /* Core Backgrounds */
+  --bg-void: #050508;
+  --bg-obsidian: #0B0C12;
+
+  /* Surfaces */
+  --surface-1: #11131C;
+  --surface-2: rgba(22, 25, 38, 0.72);
+  --surface-hover: #181B29;
+
+  /* Accents */
+  --accent-violet: #8B5CF6;
+  --accent-violet-hover: #A78BFA;
+  --accent-cyan: #22D3EE;
+  --accent-cyan-dim: rgba(34, 211, 238, 0.14);
+
+  /* Text */
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+
+  /* Borders & Focus */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-active: rgba(139, 92, 246, 0.45);
+  --focus-ring: #22D3EE;
+
+  /* Status */
+  --status-live: #10B981;
+  --status-wip: #F59E0B;
+  --status-concept: #A78BFA;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii */
+  --radius-card: 20px;
+  --radius-media: 12px;
+  --radius-button: 10px;
+  --radius-pill: 9999px;
+}
