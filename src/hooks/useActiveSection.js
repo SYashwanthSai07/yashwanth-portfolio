@@ -11,28 +11,59 @@ export function useActiveSection(sectionIds) {
     }
 
     const ids = idsKey.split(',');
-    const elements = ids
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
+    let rafId = null;
 
-    if (elements.length === 0) return;
+    const updateActiveSection = () => {
+      rafId = null;
+      const elements = ids
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
-        });
-      },
-      {
-        rootMargin: '-35% 0px -50% 0px',
-        threshold: 0.05,
+      if (elements.length === 0) return;
+
+      const probeY = Math.max(180, Math.round(window.innerHeight * 0.28));
+
+      // Clear active pill while user is at the top Hero section
+      if (elements[0].getBoundingClientRect().top > window.innerHeight * 0.5) {
+        setActiveId('');
+        return;
       }
-    );
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      // Ensure final section activates when scrolled to the bottom
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 24;
+      if (atBottom) {
+        setActiveId(elements[elements.length - 1].id);
+        return;
+      }
+
+      let currentId = elements[0].id;
+      for (const el of elements) {
+        if (el.getBoundingClientRect().top <= probeY) {
+          currentId = el.id;
+        } else {
+          break;
+        }
+      }
+
+      setActiveId(currentId);
+    };
+
+    const scheduleUpdate = () => {
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(updateActiveSection);
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+    };
   }, [idsKey]);
 
   return activeId;
