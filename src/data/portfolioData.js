@@ -233,11 +233,11 @@ export const CERTIFICATIONS_DATA = {
     {
       issuer: 'SWAYAM-NPTEL',
       title: 'Technical Communication for Engineers',
-      date: 'Completed',
+      date: '2026',
       tag: 'Communication',
       imageUrl: null,
       subtitle: null,
-      verifyUrl: null,
+      verifyUrl: 'https://nptel.ac.in/noc/E_Certificate/NOC26HS60S65730851203299859',
     },
   ],
 };

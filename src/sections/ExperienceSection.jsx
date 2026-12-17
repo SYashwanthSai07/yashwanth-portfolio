@@ -197,26 +197,41 @@ export function ExperienceSection() {
                   {cert.tag}
                 </span>
 
-                {cert.imageUrl ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCertImgError(false);
-                      setSelectedCert({
-                        title: cert.title,
-                        subtitle: cert.subtitle || `${cert.issuer} · ${cert.date}`,
-                        imageUrl: cert.imageUrl,
-                        verifyUrl: cert.verifyUrl,
-                      });
-                    }}
-                    className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-medium text-[#A78BFA] transition-colors hover:text-[#F8FAFC]"
-                  >
-                    <Eye className="h-3.5 w-3.5 text-[#22D3EE]" />
-                    <span>Preview</span>
-                  </button>
-                ) : (
-                  <Award className="h-4 w-4 text-[#8B5CF6]/70" />
-                )}
+                <div className="flex items-center gap-3">
+                  {cert.verifyUrl && (
+                    <a
+                      href={cert.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Verify ${cert.title} certificate`}
+                      className="inline-flex items-center gap-1 font-mono-tech text-[11px] font-medium text-[#22D3EE] transition-colors hover:text-[#F8FAFC]"
+                    >
+                      <span>Verify</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
+
+                  {cert.imageUrl ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCertImgError(false);
+                        setSelectedCert({
+                          title: cert.title,
+                          subtitle: cert.subtitle || `${cert.issuer} · ${cert.date}`,
+                          imageUrl: cert.imageUrl,
+                          verifyUrl: cert.verifyUrl,
+                        });
+                      }}
+                      className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-medium text-[#A78BFA] transition-colors hover:text-[#F8FAFC]"
+                    >
+                      <Eye className="h-3.5 w-3.5 text-[#22D3EE]" />
+                      <span>Preview</span>
+                    </button>
+                  ) : (
+                    !cert.verifyUrl && <Award className="h-4 w-4 text-[#8B5CF6]/70" />
+                  )}
+                </div>
               </div>
             </motion.article>
           ))}
